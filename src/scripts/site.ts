@@ -5,8 +5,8 @@
  * 1. Header gains a shadow once the page scrolls.
  * 2. The nav marks the section in view with aria-current="location".
  * 3. The mobile menu dialog: focus trap, Esc, focus return, scroll lock.
- * 4. Sections below the fold fade up once as they enter.
- * 5. The mobile feature row's "1 of 3" indicator follows the scroll.
+ * 4. [data-animate] elements below the fold play their own movement once.
+ * 5. The pinned phone shows the screen for the feature being read.
  */
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -151,8 +151,8 @@ function initMobileMenu(): void {
 
 function initReveal(): void {
   if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
-  const sections = [...document.querySelectorAll<HTMLElement>('[data-reveal-section]')];
-  // Only hide sections that start below the fold, so nothing visible flickers.
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-animate]')];
+  // Only hold back what starts below the fold, so nothing visible flickers.
   const pending = sections.filter(
     (section) => section.getBoundingClientRect().top > window.innerHeight,
   );
@@ -167,7 +167,7 @@ function initReveal(): void {
         observer.unobserve(section);
       }
     },
-    { rootMargin: '0px 0px -8% 0px' },
+    { rootMargin: '0px 0px -22% 0px' },
   );
 
   for (const section of pending) {
@@ -176,52 +176,29 @@ function initReveal(): void {
   }
 }
 
-/* 5. Feature row position ------------------------------------------------ */
+/* 5. Pinned phone -------------------------------------------------------- */
 
-function initFeatureRow(): void {
-  const scroller = document.querySelector<HTMLElement>('[data-feature-scroller]');
-  const position = document.querySelector<HTMLElement>('[data-feature-position]');
-  const dots = [...document.querySelectorAll<HTMLElement>('[data-feature-dot]')];
-  if (!scroller || !position) return;
-  const cards = [...scroller.querySelectorAll<HTMLElement>('[data-feature]')];
-  if (cards.length === 0) return;
-
-  const update = () => {
-    const scrollable = scroller.scrollWidth > scroller.clientWidth + 1;
-    // Only a scrolling row needs to be a keyboard stop.
-    if (scrollable) scroller.setAttribute('tabindex', '0');
-    else scroller.removeAttribute('tabindex');
-
-    const start = scroller.getBoundingClientRect().left;
-    let index = 0;
-    let best = Number.POSITIVE_INFINITY;
-    cards.forEach((card, i) => {
-      const distance = Math.abs(card.getBoundingClientRect().left - start);
-      if (distance < best) {
-        best = distance;
-        index = i;
+function initPinnedPhone(): void {
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  const features = [...document.querySelectorAll<HTMLElement>('[data-feature]')];
+  if (!stage || features.length === 0) return;
+  // A thin band across the middle of the viewport: the feature crossing it is
+  // the one being read.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          stage.dataset.stage = (entry.target as HTMLElement).dataset.feature ?? '';
+        }
       }
-    });
-    // At the end of the row the last card may not reach the start edge.
-    if (scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2) {
-      index = cards.length - 1;
-    }
-    position.textContent = String(index + 1);
-    dots.forEach((dot, i) => dot.toggleAttribute('data-active', i === index));
-  };
-
-  let frame = 0;
-  const schedule = () => {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(update);
-  };
-  scroller.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  update();
+    },
+    { rootMargin: '-49% 0px -49% 0px' },
+  );
+  for (const feature of features) observer.observe(feature);
 }
 
 initHeaderShadow();
 initCurrentSection();
 initMobileMenu();
 initReveal();
-initFeatureRow();
+initPinnedPhone();

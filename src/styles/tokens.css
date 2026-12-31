@@ -1,34 +1,41 @@
 /*
- * FinanceForward design tokens — PROVISIONAL v0.1.
+ * FinanceForward design tokens, v2: "sign wall".
  *
- * These values are provisional until a confirmed brand source exists.
- * The gold is sampled from the FinanceForward logo; the Remlo orange comes
- * from Remlo's own CSS (--brand-primary). Everything else is derived.
+ * The palette is enamel shop-sign colours. Marigold is the logo's gold turned
+ * up; orange is Remlo's own --brand-primary; navy and blue carry the text.
  */
 :root {
+  /* Signs */
+  --sign-marigold: #ffbf2b;
+  --sign-blue: #1f45c4;
+  --sign-sky: #cfe0ff;
+  --sign-orange: #e8640c;
+  --sign-green: #0b6b4f;
+  --sign-vermilion: #c23f04;
+
   /* Core */
-  --ff-ink: #16181d;
-  --ff-ink-2: #454a55;
-  --ff-muted: #5b616c;
+  --ff-ink: #0d1b3e;
+  --ff-ink-2: #37435f;
+  --ff-muted: #535f7c;
   --ff-white: #ffffff;
-  --ff-paper: #f6f3ec;
-  --ff-tile: #efe6d6;
-  --ff-line: #e7e2d7;
-  --ff-line-paper: #dcd5c6;
-  --ff-field: #cfc9bc;
-  --ff-ink-hover: #2a2e37;
+  --ff-paper: #e9f0fd;
+  --ff-tile: #d3e1fa;
+  --ff-line: #d3dcee;
+  --ff-line-paper: #c3d0e8;
+  --ff-field: #b3c0da;
+  --ff-ink-hover: #1f3166;
 
   /* Gold (from the logo) */
-  --ff-gold: #b17e30;
-  --ff-gold-large: #94691f;
-  --ff-gold-ink: #7a5a12;
+  --ff-gold: #ffbf2b;
+  --ff-gold-large: #1f45c4;
+  --ff-gold-ink: #1f45c4;
 
   /* Dark band */
-  --ff-on-dark: #f6f3ec;
-  --ff-on-dark-body: #e4dfd4;
-  --ff-on-dark-2: #c9c3b6;
-  --ff-dark-line: #3a3d45;
-  --ff-gold-on-dark: #d9b45a;
+  --ff-on-dark: #ffffff;
+  --ff-on-dark-body: #dbe5fb;
+  --ff-on-dark-2: #b9c8ea;
+  --ff-dark-line: #33446f;
+  --ff-gold-on-dark: #ffbf2b;
 
   /* Remlo */
   --remlo-orange: #e8640c;
@@ -38,27 +45,22 @@
   --remlo-tint: #fff6ee;
   --remlo-line: #f0ddcb;
 
-  /*
-   * Accent aliases. To try the old site's navy instead of gold, change only
-   * these four lines, for example:
-   *   --ff-accent-ink: #182544; --ff-accent-line: #3a4c7a;
-   *   --ff-accent-large: #182544; --ff-accent-on-dark: #afc2ea;
-   */
+  /* Accent aliases */
   --ff-accent-ink: var(--ff-gold-ink);
   --ff-accent-line: var(--ff-gold);
   --ff-accent-large: var(--ff-gold-large);
   --ff-accent-on-dark: var(--ff-gold-on-dark);
 
   /* Secondary values read from the design exports (not in the token table) */
-  --ff-hairline: #ece8df; /* header border, hero rule, menu rules */
-  --ff-card-ground: #fbfaf7; /* email card */
-  --ff-pressed: #efebe2; /* outline button, pressed */
+  --ff-hairline: #dde5f3; /* header border, hero rule, menu rules */
+  --ff-card-ground: #f6f9ff; /* email card */
+  --ff-pressed: #dbe6fb; /* outline button, pressed */
   --remlo-chip-line: #f0d9c4; /* language chips */
   --remlo-field: #e3b999; /* Remlo outline button border, carousel dots */
   --remlo-rule: #f1e6da; /* boundary list rules */
 
   /* Type */
-  --ff-font-serif: 'Newsreader', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;
+  --ff-font-display: 'Archivo Display', 'Archivo Display Fallback', Arial, sans-serif;
   --ff-font-sans:
     'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible Next Fallback', system-ui, -apple-system,
     'Segoe UI', sans-serif;
@@ -69,15 +71,15 @@
     'Noto Nastaliq Urdu', 'Noto Sans SC', sans-serif;
 
   /* Layout */
-  --ff-max: 1200px;
+  --ff-max: 1240px;
   --ff-gutter: 20px;
   --ff-section-y: 64px;
   --ff-header-h: 64px;
 
   /* Radii */
-  --ff-radius-card: 20px;
-  --ff-radius-tile: 12px;
-  --ff-radius-pill: 999px;
+  --ff-radius-card: 10px;
+  --ff-radius-tile: 6px;
+  --ff-radius-pill: 8px;
 
   /* Motion */
   --ff-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -94,6 +96,6 @@
   :root {
     --ff-section-y: clamp(80px, 7.2vw, 104px);
     --ff-header-h: 76px;
-    --ff-radius-card: 24px;
+    --ff-radius-card: 10px;
   }
 }

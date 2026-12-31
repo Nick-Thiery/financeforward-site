@@ -41,6 +41,8 @@ const width = logo ? Math.round((logo.src.width / logo.src.height) * height) : 0
     display: block;
     width: auto;
     height: 32px;
+    /* The raster's ground is a hair off white; lift it to match the page. */
+    filter: brightness(1.03);
   }
 
   .logo--footer {
@@ -48,7 +50,7 @@ const width = logo ? Math.round((logo.src.width / logo.src.height) * height) : 0
   }
 
   .logo-text {
-    font-family: var(--ff-font-serif);
+    font-family: var(--ff-font-display);
     font-size: 24px;
     font-weight: 600;
     line-height: 1;

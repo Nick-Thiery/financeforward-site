@@ -17,7 +17,7 @@ const [localPart, domain] = links.email.split('@');
 const guideLinks = guidePages.filter((page) => page.lang === 'en' && page.content.reviewed);
 ---
 
-<footer class="site-footer">
+<footer class="site-footer on-dark">
   <div class="container site-footer__inner">
     <div class="site-footer__top">
       <div class="site-footer__brand">
@@ -98,7 +98,7 @@ const guideLinks = guidePages.filter((page) => page.lang === 'en' && page.conten
       <p class="site-footer__disclaimer">{footer.disclaimer}</p>
       <div class="site-footer__meta">
         <p>{footer.copyright}</p>
-        <TextLink href="#top" arrow="up" tone="ink" weight="regular" padded>
+        <TextLink href="#top" arrow="up" tone="inherit" weight="regular" padded>
           {footer.backToTop}
         </TextLink>
       </div>
@@ -109,8 +109,8 @@ const guideLinks = guidePages.filter((page) => page.lang === 'en' && page.conten
 <style>
   .site-footer {
     padding: 56px 0 40px;
-    border-top: 1px solid var(--ff-line);
-    background: var(--ff-paper);
+    background: var(--ff-ink);
+    color: var(--ff-white);
   }
 
   .site-footer__inner {
@@ -135,7 +135,6 @@ const guideLinks = guidePages.filter((page) => page.lang === 'en' && page.conten
     align-self: flex-start;
     display: block;
     padding: 10px 14px;
-    border: 1px solid var(--ff-line);
     border-radius: 12px;
     background: var(--ff-white);
   }
@@ -143,7 +142,7 @@ const guideLinks = guidePages.filter((page) => page.lang === 'en' && page.conten
   .site-footer__mission {
     font-size: 16px;
     line-height: 1.6;
-    color: var(--ff-ink-2);
+    color: var(--ff-on-dark-body);
   }
 
   .site-footer__groups {
@@ -164,11 +163,9 @@ const guideLinks = guidePages.filter((page) => page.lang === 'en' && page.conten
   }
 
   .site-footer__heading {
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ff-muted);
+    color: var(--ff-on-dark-2);
   }
 
   .site-footer__email {
@@ -188,14 +185,14 @@ const guideLinks = guidePages.filter((page) => page.lang === 'en' && page.conten
     flex-direction: column;
     gap: 16px;
     padding-top: 22px;
-    border-top: 1px solid var(--ff-line-paper);
+    border-top: 1px solid var(--ff-dark-line);
   }
 
   .site-footer__disclaimer {
     max-width: 980px;
     font-size: 15px;
     line-height: 1.65;
-    color: var(--ff-ink-2);
+    color: var(--ff-on-dark-body);
   }
 
   .site-footer__meta {
@@ -204,7 +201,7 @@ const guideLinks = guidePages.filter((page) => page.lang === 'en' && page.conten
     align-items: flex-start;
     gap: 4px;
     font-size: 14px;
-    color: var(--ff-muted);
+    color: var(--ff-on-dark-2);
   }
 
   .site-footer__meta :global(.text-link) {
@@ -266,7 +263,6 @@ const guideLinks = guidePages.filter((page) => page.lang === 'en' && page.conten
     }
 
     .site-footer__heading {
-      font-size: 13px;
       margin-bottom: 4px;
     }
 

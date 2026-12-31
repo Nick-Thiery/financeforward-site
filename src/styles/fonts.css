@@ -1,35 +1,94 @@
 /*
- * Self-hosted fonts (Fontsource, SIL Open Font License), Latin subset only,
- * all with font-display: swap. Newsreader 500 and Atkinson 400 are preloaded
- * in BaseLayout.
+ * Self-hosted fonts (SIL Open Font License), all with font-display: swap.
+ * Archivo sets headings and signs, Atkinson Hyperlegible Next everything else.
+ * See src/assets/fonts/README.md for how the display files were cut.
  */
-@import '@fontsource/newsreader/latin-400.css';
-@import '@fontsource/newsreader/latin-500.css';
-@import '@fontsource/newsreader/latin-600.css';
 @import '@fontsource/atkinson-hyperlegible-next/latin-400.css';
 @import '@fontsource/atkinson-hyperlegible-next/latin-500.css';
 @import '@fontsource/atkinson-hyperlegible-next/latin-600.css';
 @import '@fontsource/atkinson-hyperlegible-next/latin-700.css';
 
-/*
- * Metric-matched fallbacks, so text keeps its size and line breaks while the
- * web fonts load. Computed from the Fontsource files' average character width,
- * ascent and descent against Georgia and Arial (the same method as next/font).
- */
 @font-face {
-  font-family: 'Newsreader Fallback';
-  src: local('Georgia');
-  size-adjust: 98.36%;
-  ascent-override: 74.72%;
-  descent-override: 26.94%;
-  line-gap-override: 0%;
+  font-family: 'Archivo Display';
+  src: url('../assets/fonts/archivo-display.woff2') format('woff2');
+  font-weight: 500 850;
+  font-stretch: 100% 125%;
+  font-display: swap;
 }
 
+/* Signs: one small file per script, holding only the words on the wall. */
+@font-face {
+  font-family: 'Sign Tamil';
+  src: url('../assets/fonts/sign-tamil-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sign Devanagari';
+  src: url('../assets/fonts/sign-devanagari-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sign Bengali';
+  src: url('../assets/fonts/sign-bengali-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sign Myanmar';
+  src: url('../assets/fonts/sign-myanmar-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sign Sinhala';
+  src: url('../assets/fonts/sign-sinhala-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sign Thai';
+  src: url('../assets/fonts/sign-thai-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sign Nastaliq';
+  src: url('../assets/fonts/sign-nastaliq-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sign SC';
+  src: url('../assets/fonts/sign-sc-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Metric-matched fallback for body text, so lines keep their breaks on load. */
 @font-face {
   font-family: 'Atkinson Hyperlegible Next Fallback';
   src: local('Arial'), local('ArialMT');
   size-adjust: 99.6%;
   ascent-override: 98.8%;
   descent-override: 31.73%;
+  line-gap-override: 0%;
+}
+
+/* Arial Bold is narrower than expanded Archivo; widen it to match. */
+@font-face {
+  font-family: 'Archivo Display Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 112%;
+  ascent-override: 78%;
+  descent-override: 19%;
   line-gap-override: 0%;
 }

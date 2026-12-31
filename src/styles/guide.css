@@ -49,7 +49,7 @@ html:lang(vi) {
 
 /* Every page that is not English: sans-serif headings, and language names in every script. */
 html:not(:lang(en)) {
-  --ff-font-serif: var(--ff-font-sans);
+  --ff-font-display: var(--ff-font-sans);
   --ff-font-scripts:
     system-ui, 'Noto Sans Tamil', 'Nirmala UI', 'Noto Sans Bengali', 'Noto Sans Myanmar',
     'Myanmar Text', 'Noto Sans Thai', 'Leelawadee UI', 'PingFang SC', 'Noto Sans SC',
@@ -60,7 +60,7 @@ html:not(:lang(en)) {
   --guide-size: 17px;
   --guide-leading: 1.65;
   --guide-heading-leading: 1.25;
-  --guide-heading-weight: 500;
+  --guide-heading-weight: 760;
   font-size: var(--guide-size);
   line-height: var(--guide-leading);
   letter-spacing: normal;

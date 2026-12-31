@@ -13,7 +13,7 @@
  * hreflang alternates and JSON-LD. A `draft` page (a translation that a native
  * speaker has not checked yet) is noindex in every build, with no canonical.
  */
-import newsreader500 from '@fontsource/newsreader/files/newsreader-latin-500-normal.woff2?url';
+import archivo from '../assets/fonts/archivo-display.woff2?url';
 import atkinson400 from '@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2?url';
 import '../styles/fonts.css';
 import '../styles/tokens.css';
@@ -93,9 +93,7 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : un
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {latinFonts && (
-      <link rel="preload" href={newsreader500} as="font" type="font/woff2" crossorigin />
-    )}
+    {latinFonts && <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />}
     {latinFonts && (
       <link rel="preload" href={atkinson400} as="font" type="font/woff2" crossorigin />
     )}

@@ -8,6 +8,16 @@ A static Astro site for FinanceForward, built from the v0.2 handoff: the design 
 
 > **Production deployment: created by mistake, now removed.** Vercel promoted the project's _first_ deployment (`dpl_8znTCpUVenBaEgCMLVEqJdpdM3qF`) to production, even though it was built and deployed with `--target=preview`. I wrongly reported it as protected: I had only tested its deployment URL. Its production alias `financeforward-site.vercel.app` was public and served the full site to anonymous visitors. At Nick's instruction I removed it with `vercel remove dpl_8znTCpUVenBaEgCMLVEqJdpdM3qF` on 28 Sep 2026. Logged out, `financeforward-site.vercel.app`, `financeforward-site-nick-thierys-projects.vercel.app` and the deployment URL now all return 404 `DEPLOYMENT_NOT_FOUND`. The project has no production deployment. The preview above is unaffected. See "Deployment" below.
 
+## Redesign v2: the sign wall (31 Dec 2026)
+
+The home page was rebuilt; the guide pages, 404 page, header, menu and footer take on the new type and colours. Sections below that describe the v1 look (Newsreader, cream and gold, `design/`) are kept as history.
+
+- **Idea:** Singapore's multilingual shop signs. The hero is a wall of twelve signs with the word for "home" in each Remlo language (`src/content/signs.ts`, `SignWall.astro`).
+- **Type and colour:** Archivo (expanded) for headings, Atkinson Hyperlegible Next for text, enamel sign colours in `src/styles/tokens.css`. How the font files were cut is in `src/assets/fonts/README.md`.
+- **Motion:** plays once, is off under reduced motion, and the page is complete without JavaScript.
+- **New section:** question 1 of Remlo's scam quiz, answerable on the page (native `<details>`, no tracking).
+- **Copy:** new headline, "What we do" and "Contact" headings. No new claims, numbers or partner names.
+
 ## Launch tasks (30 Sep 2026, approved by Nick)
 
 Done in Nick's signed-in Chrome. No passwords or 2FA codes were typed, nothing was deleted, and no other settings were changed.

@@ -8,19 +8,15 @@ import { approvedImage, type ImageId } from '../content/images';
 
 interface Props {
   image: ImageId;
-  size: 'hero' | 'feature';
-  /** The hero phone is the page's key image: eager, high priority. */
-  priority?: boolean;
+  /** `stage`: fills the pinned phone on desktop. `inline`: beside a feature on small screens. */
+  size: 'stage' | 'inline';
 }
 
-const { image, size, priority = false } = Astro.props;
+const { image, size } = Astro.props;
 const entry = approvedImage(image);
 
 // Rendered width of the screen inside the frame, per layout.
-const sizes =
-  size === 'hero'
-    ? '(min-width: 1024px) min(220px, 15.6vw), (min-width: 640px) 220px, 204px'
-    : '(min-width: 1024px) 174px, 154px';
+const sizes = size === 'stage' ? '300px' : '220px';
 ---
 
 {entry && (
@@ -32,9 +28,8 @@ const sizes =
       widths={[240, 360, 480, 640, 780]}
       sizes={sizes}
       formats={['avif', 'webp']}
-      loading={priority ? 'eager' : 'lazy'}
-      decoding={priority ? 'sync' : 'async'}
-      fetchpriority={priority ? 'high' : 'auto'}
+      loading="lazy"
+      decoding="async"
     />
   </div>
 )}
@@ -58,53 +53,19 @@ const sizes =
     height: 100%;
   }
 
-  /* Hero: sized by the hero visual; 8px bezel. */
-  .phone--hero {
-    width: 100%;
-    height: 100%;
-    padding: 8px;
-    border-radius: 36px;
-    box-shadow:
-      0 24px 48px rgb(22 24 29 / 0.2),
-      0 2px 8px rgb(22 24 29 / 0.12);
-  }
-
-  .phone--hero :global(img) {
-    border-radius: 28px;
-  }
-
-  /* Feature cards: 168×356 on mobile, 190×408 on desktop. */
-  .phone--feature {
-    width: 168px;
-    height: 356px;
-    border: 7px solid var(--ff-ink);
-    border-radius: 28px;
+  .phone--stage {
+    width: 316px;
+    height: 662px;
+    border: 8px solid var(--ff-ink);
+    border-radius: 44px;
     overflow: hidden;
   }
 
-  .phone--feature :global(img) {
-    border-radius: 21px;
-  }
-
-  @media (min-width: 1024px) {
-    .phone--hero {
-      border-radius: 38px;
-    }
-
-    .phone--hero :global(img) {
-      border-radius: 30px;
-    }
-
-    .phone--feature {
-      width: 190px;
-      height: 408px;
-      border-width: 8px;
-      border-radius: 32px;
-      box-shadow: 0 18px 36px rgb(22 24 29 / 0.16);
-    }
-
-    .phone--feature :global(img) {
-      border-radius: 24px;
-    }
+  .phone--inline {
+    width: 236px;
+    height: 494px;
+    border: 8px solid var(--ff-ink);
+    border-radius: 36px;
+    overflow: hidden;
   }
 </style>

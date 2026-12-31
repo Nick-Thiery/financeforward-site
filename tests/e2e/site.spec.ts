@@ -27,8 +27,7 @@ test('renders the page with no horizontal overflow', async ({ page }) => {
     const doc = document.documentElement;
     const offenders: string[] = [];
     for (const el of document.querySelectorAll<HTMLElement>('body *')) {
-      // The mobile feature row scrolls sideways on purpose.
-      if (el.closest('[data-feature-scroller]') || el.closest('dialog:not([open])')) continue;
+      if (el.closest('dialog:not([open])')) continue;
       if (el.closest('.skip-link')) continue;
       const rect = el.getBoundingClientRect();
       if (rect.width > 0 && (rect.right > window.innerWidth + 1 || rect.left < -1)) {
@@ -225,9 +224,8 @@ test('Updates and metrics are absent; Team and the rest render', async ({ page }
     'Christopher Chen',
     'Ries Joos',
   ]);
-  await expect(page.locator('#team .team-card__tile')).toHaveText(['NT', 'AT', 'MM', 'CC', 'RJ']);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Clearer information for everyday money decisions.',
+    'Money made clear, in the language of home.',
   );
 });
 
@@ -293,20 +291,38 @@ test('the production build is indexable, with canonical, robots.txt and sitemap'
   ]);
 });
 
-test('the feature row scrolls natively with a position indicator', async ({ page }) => {
-  const scroller = page.locator('[data-feature-scroller]');
-  if (isDesktop(page)) {
-    await expect(page.locator('[data-feature-position]')).toBeHidden();
-    await expect(scroller).not.toHaveAttribute('tabindex');
-    return;
+test('the sign wall shows one sign per language, in its own language', async ({ page }) => {
+  const signs = page.locator('.wall .sign');
+  await expect(signs).toHaveCount(12);
+  await expect(signs.first().locator('p')).toHaveText(['Home', 'English']);
+  const langs = await page
+    .locator('.wall .sign__face--word')
+    .evaluateAll((els) => els.map((el) => el.getAttribute('lang')));
+  expect(new Set(langs).size).toBe(12);
+  await expect(page.locator('.wall [lang="ur"]').first()).toHaveAttribute('dir', 'rtl');
+});
+
+test('the quiz question opens one answer at a time and explains it', async ({ page }) => {
+  const answers = page.locator('#try details');
+  await expect(answers).toHaveCount(3);
+  await expect(page.locator('#try [data-verdict="safe"]')).toHaveCount(1);
+  await answers.nth(0).locator('summary').click();
+  await expect(answers.nth(0)).toHaveAttribute('open', '');
+  await expect(answers.nth(0).getByText('Not safe.')).toBeVisible();
+  await answers.nth(2).locator('summary').click();
+  await expect(answers.nth(2).getByText('Correct.')).toBeVisible();
+  await expect(answers.nth(0)).not.toHaveAttribute('open');
+});
+
+test('the pinned phone follows the feature being read', async ({ page }) => {
+  test.skip(!isDesktop(page), 'below 1024px each feature has its own picture');
+  const stage = page.locator('[data-stage]');
+  for (const id of ['estimates', 'budget', 'quiz']) {
+    await page
+      .locator(`[data-feature="${id}"]`)
+      .evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect(stage).toHaveAttribute('data-stage', id);
   }
-  const position = page.locator('[data-feature-position]');
-  await expect(position).toHaveText('1');
-  await expect(scroller).toHaveAttribute('tabindex', '0');
-  await scroller.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: 'instant' }));
-  await expect(position).toHaveText('3');
-  await scroller.evaluate((el) => el.scrollTo({ left: 0, behavior: 'instant' }));
-  await expect(position).toHaveText('1');
 });
 
 test('404 page', async ({ page, watch }) => {

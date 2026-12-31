@@ -65,10 +65,10 @@ for (const lang of LANGS) {
           }
         }
 
-        // Remlo is linked, and Google Play too; nothing recommends a provider.
+        // Remlo is linked (with the campaign tag), and Google Play too; nothing recommends a provider.
         await expect(page.locator('#remlo').getByRole('link').first()).toHaveAttribute(
           'href',
-          REMLO,
+          `${REMLO}/?source=ff-site&channel=web`,
         );
         await expect(page.locator(`#remlo a[href="${PLAY}"]`)).toHaveCount(1);
       });

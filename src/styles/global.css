@@ -54,8 +54,9 @@ ol {
 h1,
 h2,
 h3 {
-  font-family: var(--ff-font-serif);
-  font-weight: 500;
+  font-family: var(--ff-font-display);
+  font-weight: 760;
+  font-stretch: 114%;
 }
 
 h1,
@@ -169,30 +170,12 @@ main:focus {
 }
 
 /*
- * Section reveal: sections below the fold fade up 12px over 400ms, once.
- * The script marks only sections that start off-screen, so nothing visible
- * is ever hidden, and nothing is hidden without JavaScript.
+ * Motion. Every element is laid out in its finished state. The script marks
+ * [data-animate] elements that start off-screen as "pending" and then "done"
+ * as they enter, and each component describes its own movement between the two.
+ * Without JavaScript, or with reduced motion, everything is simply finished.
  */
-[data-reveal='pending'] {
-  opacity: 0;
-  transform: translateY(12px);
-}
-
-[data-reveal='done'] {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 400ms var(--ff-ease),
-    transform 400ms var(--ff-ease);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
   *,
   *::before,
   *::after {

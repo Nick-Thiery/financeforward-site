@@ -60,12 +60,10 @@ export const site = {
   },
 
   hero: {
-    eyebrow: 'FinanceForward · Singapore',
-    title: 'Clearer information for everyday money decisions.',
-    lead: 'FinanceForward helps migrant workers in Singapore make more informed choices about sending money home, budgeting, saving and avoiding scams — through practical education, community activities and Remlo, our free multilingual app.',
+    title: 'Money made clear, in the language of home.',
+    lead: 'FinanceForward helps migrant workers in Singapore make more informed choices about sending money home, budgeting, saving and avoiding scams. We run practical sessions and build Remlo, a free app.',
     primary: 'Explore Remlo',
     secondary: 'Collaborate with us',
-    buttonsNote: 'For organisations planning something small and worker-centred.',
     glanceLabel: 'Remlo at a glance',
     glance: [
       'Free to use',
@@ -73,80 +71,73 @@ export const site = {
       "Doesn't ask for bank passwords or banking OTPs",
     ],
     glanceLink: 'See what Remlo does',
-    languagesLabel: 'Remlo is available in',
-    languagesCaption: 'Language names in their own scripts.',
+    wallLabel: `The word for home in ${languagesPhrase}`,
+    wallCaption: `The word for home in the ${languagesPhrase} Remlo speaks.`,
     phoneAlt:
       'Remlo\'s welcome screen: a language selector, the message "Free money guidance for workers in Singapore", a Get started button and the note "No money transfers. No bank connection or banking passwords needed."',
   },
 
   why: {
-    eyebrow: 'Why this matters',
     title: 'Everyday money decisions, across two countries.',
     body: "Anyone managing money weighs these choices. For people working in Singapore, they can also involve family in another country, two currencies, and information that isn't in their first language. Clear, neutral information should be easy to find and easy to use.",
     decisions: [
       {
-        icon: 'transfer',
+        picture: 'transfer',
         title: 'Sending money home',
         body: "Fees and exchange rates differ between providers and change over time, so the better option isn't always obvious.",
       },
       {
-        icon: 'calendar',
+        picture: 'pay',
         title: "Making the month's pay work",
         body: 'Balancing rent, food, transport and money for family, and still setting something aside.',
       },
       {
-        icon: 'shield-alert',
+        picture: 'scam',
         title: 'Spotting scams',
         body: "Job offers, loan messages and calls that look official but aren't.",
       },
       {
-        icon: 'search',
+        picture: 'check',
         title: 'Knowing where to check',
         body: 'Finding official sources and help in a language you read comfortably.',
       },
     ],
+    /** Words inside the small pictures. They are decoration for the text beside them. */
+    pictures: {
+      providers: ['Provider A', 'Provider B'],
+      pay: ['Rent', 'Food', 'Transport', 'Family', 'Savings'],
+      scamMessage: 'Your work pass has a problem. Send me your password now.',
+      scamStamp: 'Scam',
+      question: 'Is this message real?',
+      answer: 'ScamShield Helpline 1799',
+    },
   },
 
   what: {
-    eyebrow: 'What we do',
-    title: 'Two connected offerings.',
+    title: 'Learn it together. Keep it on your phone.',
     intro:
       'Sessions give people a supported way to try Remlo, and we want what they tell us to shape what we build next.',
     sessions: {
       label: 'In person',
       title: 'Practical sessions and community activities',
-      topics: [
-        { icon: 'transfer', label: 'Sending money home' },
-        { icon: 'card', label: 'Budgeting' },
-        { icon: 'dollar', label: 'Saving' },
-        { icon: 'shield-alert', label: 'Recognising scams' },
-      ],
-      body: 'Hands-on sessions on sending money home, budgeting, saving and recognising scams. Sessions are designed so participants can try things on their own phones and ask questions. Taking part is voluntary.',
+      body: 'Hands-on sessions on sending money home, budgeting, saving and recognising scams. People try things on their own phones and ask questions. Taking part is voluntary.',
       link: 'How we work',
     },
     remlo: {
       label: 'On your phone',
       title: 'Remlo',
-      panelName: 'Remlo',
-      panelMeta: 'remloapp.com · Android',
-      body: `A free web and Android app for comparing transfer estimates, planning a budget, tracking savings goals and learning to spot scams — in ${languagesPhrase}.`,
+      body: `A free web and Android app for comparing transfer estimates, planning a budget, tracking savings goals and learning to spot scams, in ${languagesPhrase}.`,
       exploreLink: 'Explore Remlo',
       featuresLink: 'See what it does',
     },
   },
 
   remlo: {
-    eyebrow: 'Remlo',
     title: `Free money tools, in ${languagesPhrase}.`,
-    lead: 'Use Remlo in your browser or install it on Android. You can start as a guest — an account is optional.',
+    lead: 'Use Remlo in your browser or install it on Android. You can start as a guest, and an account is optional.',
     primary: 'Explore Remlo',
     googlePlay: 'Get it on Google Play',
     iphoneNote: 'On iPhone, use the web version.',
-    languagesLabel: 'Languages in the app',
-    featuresHeading: 'What you can do',
-    swipe: 'Swipe',
-    /** Rendered as "1 of 3"; the numbers come from the page. */
-    positionOf: 'of',
     features: {
       estimates: {
         title: 'Compare transfer estimates',
@@ -179,8 +170,30 @@ export const site = {
     },
   },
 
+  /**
+   * Question 1 of Remlo's scam quiz, from Remlo's src/locales/en.json, in the
+   * order the app shows the answers. The explanation is slightly shortened.
+   */
+  quiz: {
+    title: 'Would you spot this one?',
+    intro: "This is the first question in Remlo's scam quiz. Pick an answer.",
+    sender: 'Unknown number',
+    scenario:
+      'Hi, I am from MOM. Your work pass has a problem. Send me your SingPass login and password now or your pass will be cancelled today.',
+    options: [
+      { text: "Send my SingPass details quickly so I don't lose my job", verdict: 'unsafe' },
+      { text: 'Ask the person for their staff ID first, then decide', verdict: 'unsafe' },
+      { text: 'This is a scam. MOM never asks for SingPass passwords', verdict: 'safe' },
+    ],
+    right: 'Correct.',
+    wrong: 'Not safe.',
+    explanation:
+      'MOM, police, banks and government agencies will never ask for your SingPass password or OTP. Ignore the message and call MOM directly to check.',
+    next: 'Seven more questions like this are in Remlo, with an explanation for each answer.',
+    link: 'Explore Remlo',
+  },
+
   approach: {
-    eyebrow: 'Our approach',
     title: 'How we work.',
     principles: [
       {
@@ -207,34 +220,30 @@ export const site = {
   },
 
   measure: {
-    eyebrow: 'How we measure',
     title: 'Useful actions, not just reach.',
-    body: 'Visits, downloads and attendance tell us how many people we reached. We look more closely at whether someone completes a useful task in Remlo — like finishing the scam quiz or saving a budget — and whether they come back to use it again later.',
+    body: 'Visits, downloads and attendance tell us how many people we reached. We look more closely at whether someone completes a useful task in Remlo, like finishing the scam quiz or saving a budget, and whether they come back to use it again later.',
     caveat:
       "These signals show that Remlo is being used. On their own, they don't show that anyone's finances have improved.",
   },
 
   /** Only rendered once updates.ts has an approved entry. */
   updates: {
-    eyebrow: 'Updates',
     title: 'Updates',
   },
 
   team: {
-    eyebrow: 'Team',
     title: 'The people behind FinanceForward.',
   },
 
   contact: {
-    eyebrow: 'Contact',
-    title: 'Get in touch.',
+    title: 'Try something small with us.',
     organisations: {
       title: 'Organisations',
-      body: "If you work with migrant workers and would like to try something small together — one session, or a short pilot on people's own phones — tell us about your community and what you have in mind.",
+      body: "If you work with migrant workers and would like to try something together, such as one session or a short pilot on people's own phones, tell us about your community and what you have in mind.",
     },
     feedback: {
       title: 'Feedback on Remlo',
-      body: 'Something in Remlo confusing, missing or wrong? Tell us — it helps us decide what to fix.',
+      body: 'Something in Remlo confusing, missing or wrong? Tell us. It helps us decide what to fix.',
     },
     emailCard: {
       label: 'Email us',
